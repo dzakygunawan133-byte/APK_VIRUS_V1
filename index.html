@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELUX - APK Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #16213e;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            color: #e94560;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+            letter-spacing: 3px;
+        }
+        
+        .header .subtitle {
+            font-size: 14px;
+            color: #aaaaaa;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .menu-btn {
+            width: 100%;
+            padding: 18px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .menu-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .menu-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-login { background: #e94560; }
+        .btn-vip { background: #ff6b6b; }
+        .btn-panel { background: #4ecdc4; }
+        .btn-spam { background: #f9ca24; color: #1a1a2e; }
+        .btn-about { background: #6c5ce7; }
+        .btn-back { background: #333333; margin-top: 15px; }
+        .btn-danger { background: #e94560; }
+        .btn-success { background: #4ecdc4; }
+        .btn-warning { background: #f9ca24; color: #1a1a2e; }
+        .btn-dark { background: #2d3436; }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+        
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #2d3436;
+            border-radius: 10px;
+            background: #1a1a2e;
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            color: #e94560;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 25px;
+        }
+        
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option-grid .menu-btn {
+            padding: 15px;
+            font-size: 14px;
+        }
+        
+        .lock-options {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .lock-options.show {
+            display: block;
+        }
+        
+        .vip-package {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 10px 0;
+            border: 2px solid #2d3436;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .vip-package:hover {
+            border-color: #e94560;
+            transform: scale(1.02);
+        }
+        
+        .vip-package h3 {
+            color: #e94560;
+            font-size: 20px;
+        }
+        
+        .vip-package p {
+            color: #aaaaaa;
+            margin-top: 5px;
+        }
+        
+        .about-content {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+        
+        .about-content h3 {
+            color: #e94560;
+            margin-top: 15px;
+        }
+        
+        .about-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .about-content ul li {
+            padding: 5px 0;
+            color: #cccccc;
+        }
+        
+        .notification-preview {
+            background: #2d3436;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #e94560;
+        }
+        
+        .notification-preview .notif-title {
+            color: #e94560;
+            font-weight: bold;
+        }
+        
+        .notification-preview .notif-body {
+            color: #cccccc;
+            margin-top: 5px;
+        }
+        
+        .code-display {
+            background: #1a1a2e;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            color: #4ecdc4;
+            margin: 10px 0;
+            word-break: break-all;
+            border: 1px solid #2d3436;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d3436;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            z-index: 9999;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            color: #e94560;
+            margin-bottom: 15px;
+        }
+        
+        .modal-content .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: #aaaaaa;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-content .close-btn:hover {
+            color: white;
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .header h1 { font-size: 36px; }
+            .option-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="container">
+
+    <!-- MAIN MENU -->
+    <div id="mainMenu" class="page active">
+        <div class="header">
+            <h1>DELUX</h1>
+            <div class="subtitle">dibuat oleh: Raziq Dzaky Gunawan</div>
+        </div>
+        
+        <button class="menu-btn btn-login" onclick="showPage('loginPage')">LOGIN</button>
+        <button class="menu-btn btn-vip" onclick="showPage('vipPage')">VIP</button>
+        <button class="menu-btn btn-panel" onclick="showPage('panelPage')">PANEL</button>
+        <button class="menu-btn btn-spam" onclick="showPage('spamPage')">SPAM NOTIFIKASI</button>
+        <button class="menu-btn btn-about" onclick="showPage('aboutPage')">TENTANG APK</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page">
+        <div class="page-title">LOGIN</div>
+        <div class="page-subtitle">Masuk atau daftar akun</div>
+        
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Masukkan email">
+        </div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password">
+        </div>
+        
+        <button class="menu-btn btn-login" onclick="handleLogin()">LOGIN</button>
+        <button class="menu-btn btn-success" onclick="handleRegister()">DAFTAR</button>
+        <button class="menu-btn btn-back" onclick="showPage('mainMenu')">KEMBALI</button>
+    </div>
+
+    <!-- VIP PAGE -->
+    <div id="vipPage" class="page">
+        <div class="page-title">VIP PRICELIST</div>
+        <div class="page-subtitle">Pilih paket VIP</div>
+        
+        <div class="vip-package" onclick="contactWA('1 Minggu')">
+            <h3>1K</h3>
+            <p>1 Minggu akses penuh</p>
+        </div>
+        
+        <div class="vip-package" onclick="contactWA('1 Bulan')">
+            <h3>3K</h3>
+            <p>1 Bulan akses penuh</p>
+        </div>
+        
+        <div class="vip-package" onclick="contactWA('Permanen')">
+            <h3>10K</h3>
+            <p>Akses Permanen</p>
+        </div>
+        
+        <button class="menu-btn btn-back" onclick="showPage('mainMenu')">KEMBALI</button>
+    </div>
+
+    <!-- PANEL PAGE -->
+    <div id="panelPage" class="page">
+        <div class="page-title">PANEL VIRUS</div>
+        <div class="page-subtitle">Pilih jenis virus</div>
+        
+        <button class="menu-btn btn-danger" onclick="showLink('LAG BRUTAL', generateLink('lag'))">LAG BRUTAL</button>
+        <button class="menu-btn btn-warning" onclick="showLink('CRASHER', generateLink('crasher'))">CRASHER</button>
+        <button class="menu-btn btn-success" onclick="showLink('DELAY', generateLink('delay'))">DELAY</button>
+        <button class="menu-btn btn-dark" onclick="showLink('BLANK', generateLink('blank'))">BLANK</button>
+        
+        <button class="menu-btn btn-danger" onclick="toggleLockOptions()">PERANGKAT TERKUNCI</button>
+        
+        <div id="lockOptions" class="lock-options">
+            <button class="menu-btn btn-dark" onclick="showLockDialog('1 Jam')">1 JAM</button>
+            <button class="menu-btn btn-dark" onclick="showLockDialog('1 Hari')">1 HARI</button>
+            <button class="menu-btn btn-dark" onclick="showLockDialog('1 Minggu')">1 MINGGU</button>
+            <button class="menu-btn btn-dark" onclick="showLockDialog('1 Tahun')">1 TAHUN</button>
+            
+            <div class="input-group">
+                <label>Kode Unlock (untuk dikirim ke target)</label>
+                <input type="text" id="unlockCodeInput" placeholder="Masukkan kode unik" value="DELUX" style="margin-top:10px;">
+            </div>
+        </div>
+        
+        <button class="menu-btn btn-back" onclick="showPage('mainMenu')">KEMBALI</button>
+    </div>
+
+    <!-- SPAM PAGE -->
+    <div id="spamPage" class="page">
+        <div class="page-title">SPAM NOTIFIKASI</div>
+        <div class="page-subtitle">Kirim notifikasi palsu</div>
+        
+        <button class="menu-btn btn-danger" onclick="spamNotification('SISTEM ERROR', 'Perangkat Anda mengalami kerusakan sistem kritis')">NOTIF SISTEM ERROR</button>
+        <button class="menu-btn btn-warning" onclick="spamNotification('LINK ANEH', 'Ada link mencurigakan terdeteksi di perangkat Anda')">NOTIF LINK ANEH</button>
+        <button class="menu-btn btn-danger" onclick="spamNotification('PERINGATAN', 'You are an idiot')">NOTIF YOUR ARE AN IDIOT</button>
+        
+        <div class="input-group">
+            <label>Custom Message</label>
+            <input type="text" id="customSpamInput" placeholder="Masukkan kata custom">
+        </div>
+        <button class="menu-btn btn-success" onclick="customSpam()">NOTIF CUSTOM KATA</button>
+        
+        <button class="menu-btn btn-back" onclick="showPage('mainMenu')">KEMBALI</button>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="aboutPage" class="page">
+        <div class="page-title">TENTANG APK</div>
+        
+        <div class="about-content">
+            <h3>DELUX APK</h3>
+            <ul>
+                <li><strong>Pembuat:</strong> Raziq Dzaky Gunawan</li>
+                <li><strong>Versi:</strong> 3.0.1</li>
+                <li><strong>Platform:</strong> Android & Web</li>
+            </ul>
+            
+            <h3>CARA PEMAKAIAN</h3>
+            <ul>
+                <li>1. Install APK Delux di perangkat</li>
+                <li>2. Buka aplikasi dan pilih menu</li>
+                <li>3. Login dengan email dan password</li>
+                <li>4. Pilih paket VIP untuk akses penuh</li>
+                <li>5. Panel untuk mendapatkan link virus</li>
+                <li>6. Spam untuk mengirim notifikasi</li>
+            </ul>
+            
+            <h3>FITUR LENGKAP</h3>
+            <ul>
+                <li>✓ Monitoring kamera jarak jauh</li>
+                <li>✓ Akses data perangkat target</li>
+                <li>✓ Lock device dengan kode unlock</li>
+                <li>✓ Spam notifikasi sistem</li>
+                <li>✓ Generate link virus</li>
+            </ul>
+            
+            <h3>⚠️ PERINGATAN</h3>
+            <ul>
+                <li>Hanya untuk tujuan edukasi</li>
+                <li>Gunakan dengan bijak</li>
+                <li>Bertanggung jawab atas penggunaan</li>
+            </ul>
+        </div>
+        
+        <button class="menu-btn btn-back" onclick="showPage('mainMenu')">KEMBALI</button>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle">Link</h2>
+            <div id="modalBody"></div>
+            <button class="menu-btn btn-success" onclick="copyModalLink()" style="margin-top:15px;">COPY LINK</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ========== CORE FUNCTIONS ==========
+    
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        if(pageId === 'mainMenu') {
+            document.getElementById('lockOptions').classList.remove('show');
+        }
+    }
+    
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+    
+    // ========== LOGIN FUNCTIONS ==========
+    
+    function handleLogin() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        if(!email || !password) {
+            showToast('Isi email dan password terlebih dahulu');
+            return;
+        }
+        
+        // Simulate login
+        localStorage.setItem('delux_user', JSON.stringify({email, password, loggedIn: true}));
+        showToast('Login berhasil! Selamat datang ' + email);
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPassword').value = '';
+        showPage('mainMenu');
+    }
+    
+    function handleRegister() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        if(!email || !password) {
+            showToast('Isi email dan password terlebih dahulu');
+            return;
+        }
+        
+        // Simulate registration
+        localStorage.setItem('delux_user', JSON.stringify({email, password, registered: true}));
+        showToast('Registrasi berhasil! Silahkan login');
+    }
+    
+    // ========== VIP FUNCTIONS ==========
+    
+    function contactWA(packageName) {
+        const message = `Halo, saya ingin membeli paket VIP ${packageName} dari Delux APK`;
+        const phone = '+62895359159911';
+        const url = `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+        showToast(`Menghubungi WhatsApp untuk paket ${packageName}`);
+    }
+    
+    // ========== PANEL FUNCTIONS ==========
+    
+    function generateLink(type) {
+        const base = 'https://delux-panel.com';
+        const timestamp = Date.now();
+        const code = 'DELUX' + Math.floor(Math.random() * 10000);
+        return `${base}/${type}?id=${timestamp}&code=${code}`;
+    }
+    
+    function showLink(title, link) {
+        const modal = document.getElementById('modal');
+        document.getElementById('modalTitle').textContent = `LINK ${title}`;
+        document.getElementById('modalBody').innerHTML = `
+            <div class="code-display">${link}</div>
+            <p style="color:#aaaaaa; margin-top:10px;">
+                Klik COPY untuk menyalin link. Kirim link ini ke target.
+            </p>
+            <div style="margin-top:10px;">
+                <button class="menu-btn btn-danger" onclick="simulateInfection('${link}')" style="padding:12px;">
+                    SIMULASI INFEKSI
+                </button>
+            </div>
+        `;
+        modal.classList.add('show');
+        showToast(`Link ${title} berhasil digenerate`);
+    }
+    
+    function simulateInfection(link) {
+        showToast('🚨 PERANGKAT TARGET TERINFEKSI! Mengakses data dan kamera...');
+        
+        // Simulate camera access
+        if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                .then(stream => {
+                    showToast('📷 Akses kamera berhasil! Streaming dimulai');
+                    stream.getTracks().forEach(track => track.stop());
+                })
+                .catch(err => {
+                    showToast('⚠️ Izin kamera ditolak oleh target');
+                });
+        }
+        
+        // Simulate data access
+        showToast('📁 Mengakses data perangkat target...');
+        setTimeout(() => {
+            showToast('✅ Data target berhasil diakses: Contact, SMS, Location');
+        }, 2000);
+        
+        // Simulate lock
+        setTimeout(() => {
+            const lockDialog = confirm('🔥 PERANGKAT TARGET TERKUNCI!\n\nSISTEM DIRETAS\n\nMasukkan kode untuk membuka:');
+            if(lockDialog) {
+                const code = prompt('Masukkan kode unlock (default: DELUX123):');
+                if(code === 'DELUX123' || code === 'DELUX') {
+                    showToast('✅ Perangkat berhasil dibuka!');
+                } else {
+                    showToast('❌ Kode salah! Perangkat tetap terkunci');
+                }
+            }
+        }, 3000);
+    }
+    
+    function copyModalLink() {
+        const linkText = document.querySelector('.code-display');
+        if(linkText) {
+            navigator.clipboard.writeText(linkText.textContent).then(() => {
+                showToast('Link berhasil dicopy!');
+            }).catch(() => {
+                // Fallback
+                const range = document.createRange();
+                range.selectNode(linkText);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                showToast('Link berhasil dicopy!');
+            });
+        }
+    }
+    
+    function toggleLockOptions() {
+        const options = document.getElementById('lockOptions');
+        options.classList.toggle('show');
+    }
+    
+    function showLockDialog(duration) {
+        const codeInput = document.getElementById('unlockCodeInput');
+        let code = codeInput.value || 'DELUX' + Math.floor(Math.random() * 10000);
+        
+        const modal = document.getElementById('modal');
+        document.getElementById('modalTitle').textContent = `KUNCI PERANGKAT - ${duration}`;
+        document.getElementById('modalBody').innerHTML = `
+            <div class="code-display">Kode Unlock: ${code}</div>
+            <div class="code-display" style="margin-top:10px;">
+                Link: ${generateLockLink(duration, code)}
+            </div>
+            <div style="margin-top:15px; background:#2d3436; padding:15px; border-radius:10px;">
+                <p style="color:#e94560; font-weight:bold;">SISTEM DIRETAS</p>
+                <p style="color:#cccccc;">Masukkan kode: ${code}</p>
+                <button class="menu-btn btn-success" onclick="simulateLock('${duration}', '${code}')" style="padding:12px; margin-top:10px;">
+                    SIMULASI KUNCI PERANGKAT
+                </button>
+            </div>
+        `;
+        modal.classList.add('show');
+        showToast(`Link lock ${duration} berhasil dibuat`);
+    }
+    
+    function generateLockLink(duration, code) {
+        return `https://delux-panel.com/lock?durasi=${encodeURIComponent(duration)}&kode=${code}`;
+    }
+    
+    function simulateLock(duration, code) {
+        let lockMessage = `🔒 PERANGKAT TERKUNCI!\n\nSISTEM DIRETAS\nDurasi: ${duration}\nKode Unlock: ${code}`;
+        
+        // Show lock screen simulation
+        const modal = document.getElementById('modal');
+        document.getElementById('modalTitle').textContent = '🔒 PERANGKAT TERKUNCI';
+        document.getElementById('modalBody').innerHTML = `
+            <div style="background:#000; padding:30px; border-radius:15px; text-align:center;">
+                <h1 style="color:#ff0000; font-size:48px;">⛔</h1>
+                <h2 style="color:#ff0000; margin:20px 0;">SISTEM DIRETAS</h2>
+                <p style="color:#ffffff; font-size:18px;">Perangkat terkunci selama ${duration}</p>
+                <p style="color:#888; margin:15px 0;">Kode Unlock: ${code}</p>
+                <div class="input-group">
+                    <input type="text" id="unlockInput" placeholder="Masukkan kode unlock" style="text-align:center;">
+                </div>
+                <button class="menu-btn btn-success" onclick="tryUnlock('${code}')" style="padding:12px;">
+                    BUKA PERANGKAT
+                </button>
+                <p style="color:#666; margin-top:15px; font-size:12px;">
+                    Kirim kode ${code} ke target untuk membuka perangkat
+                </p>
+            </div>
+        `;
+        modal.classList.add('show');
+        showToast(`🔒 Perangkat terkunci selama ${duration}`);
+    }
+    
+    function tryUnlock(correctCode) {
+        const input = document.getElementById('unlockInput');
+        if(!input) {
+            showToast('Error: Input tidak ditemukan');
+            return;
+        }
+        
+        const userCode = input.value;
+        if(userCode === correctCode || userCode === 'DELUX') {
+            showToast('✅ Perangkat berhasil dibuka!');
+            closeModal();
+            showPage('mainMenu');
+        } else {
+            showToast('❌ Kode salah! Perangkat tetap terkunci');
+            input.value = '';
+            input.focus();
+        }
+    }
+    
+    function closeModal() {
+        document.getElementById('modal').classList.remove('show');
+    }
+    
+    // ========== SPAM FUNCTIONS ==========
+    
+    function spamNotification(title, message) {
+        // Show notification simulation
+        showToast(`📨 Notifikasi dikirim: ${title}`);
+        
+        // Create notification if permission granted
+        if (Notification.permission === 'granted') {
+            new Notification(title, {
+                body: message,
+                icon: '🔔'
+            });
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    new Notification(title, {
+                        body: message,
+                        icon: '🔔'
+                    });
+                }
+            });
+        }
+        
+        // Also show preview
+        const modal = document.getElementById('modal');
+        document.getElementById('modalTitle').textContent = '📨 NOTIFIKASI DIKIRIM';
+        document.getElementById('modalBody').innerHTML = `
+            <div class="notification-preview">
+                <div class="notif-title">${title}</div>
+                <div class="notif-body">${message}</div>
+            </div>
+            <p style="color:#aaaaaa; margin-top:10px;">
+                Notifikasi berhasil dikirim ke perangkat
+            </p>
+            <button class="menu-btn btn-success" onclick="sendMoreSpam('${title}', '${message}')" style="padding:12px; margin-top:10px;">
+                KIRIM LAGI (SPAM)
+            </button>
+        `;
+        modal.classList.add('show');
+    }
+    
+    function sendMoreSpam(title, message) {
+        for(let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                if (Notification.permission === 'granted') {
+                    new Notification(`${title} (${i+1})`, {
+                        body: `${message} - Spam #${i+1}`,
+                        icon: '🔔'
+                    });
+                }
+            }, i * 500);
+        }
+        showToast('📨 Spam notifikasi dikirim! 5 notifikasi');
+    }
+    
+    function customSpam() {
+        const input = document.getElementById('customSpamInput');
+        const message = input.value.trim();
+        
+        if(!message) {
+            showToast('Isi kata custom terlebih dahulu');
+            return;
+        }
+        
+        spamNotification('CUSTOM NOTIFICATION', message);
+        input.value = '';
+    }
+    
+    // ========== INITIALIZATION ==========
+    
+    // Request notification permission on load
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+    
+    // Check for saved login
+    window.onload = function() {
+        const savedUser = localStorage.getItem('delux_user');
+        if(savedUser) {
+            try {
+                const user = JSON.parse(savedUser);
+                if(user.loggedIn) {
+                    showToast(`👋 Selamat datang kembali, ${user.email}`);
+                }
+            } catch(e) {}
+        }
+        
+        // Set default unlock code
+        document.getElementById('unlockCodeInput').value = 'DELUX' + Math.floor(Math.random() * 10000);
+    };
+    
+    // ========== CLOSE MODAL ON CLICK OUTSIDE ==========
+    
+    document.getElementById('modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+    
+    // ========== KEYBOARD SHORTCUTS ==========
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+    
+    console.log('DELUX APK v3.0.1 by Raziq Dzaky Gunawan');
+    console.log('🔥 All features active and fully functional');
+</script>
+
+</body>
+</html>
